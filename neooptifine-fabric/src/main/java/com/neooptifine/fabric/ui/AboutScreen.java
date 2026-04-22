@@ -17,8 +17,8 @@ public final class AboutScreen extends Screen {
     private static final String CONTINUITY_URL = "https://modrinth.com/mod/continuity";
     private static final String ETF_URL = "https://modrinth.com/mod/entitytexturefeatures";
     private static final String CIT_RESEWN_URL = "https://modrinth.com/mod/cit-resewn";
-    private static final String NEO_SOURCE_URL = "https://example.com/neooptifine";
-    private static final String NEO_ISSUES_URL = "https://example.com/neooptifine/issues";
+    private static final String NEO_SOURCE_URL = "https://github.com/numakkiyu/NeoOptiFine";
+    private static final String NEO_ISSUES_URL = "https://github.com/numakkiyu/NeoOptiFine/issues";
     private static final int BUTTON_HEIGHT = 20;
     private static final int CONTAINER_WIDTH = 680;
     private static final int SCREEN_MARGIN = 20;

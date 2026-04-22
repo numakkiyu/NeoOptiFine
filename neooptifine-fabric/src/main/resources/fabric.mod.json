@@ -14,9 +14,9 @@
     "Sodium Extra upstream: FlashyReese / AMereBagatelle / DragonEggBedrockBreaking / EatMyVenom / HarvelsX / Kichura / Madis0"
   ],
   "contact": {
-    "homepage": "https://example.com/neooptifine",
-    "issues": "https://example.com/neooptifine/issues",
-    "sources": "https://github.com/example/neooptifine"
+    "homepage": "https://github.com/numakkiyu/NeoOptiFine",
+    "issues": "https://github.com/numakkiyu/NeoOptiFine/issues",
+    "sources": "https://github.com/numakkiyu/NeoOptiFine"
   },
   "license": "LGPL-3.0-only",
   "icon": "assets/neooptifine/icon.png",
@@ -42,9 +42,9 @@
   "custom": {
     "modmenu": {
       "links": {
-        "modmenu.github_releases": "https://example.com/neooptifine/releases",
-        "modmenu.modrinth": "https://example.com/neooptifine/download",
-        "modmenu.discord": "https://example.com/neooptifine/community"
+        "modmenu.github_releases": "https://github.com/numakkiyu/NeoOptiFine/releases",
+        "modmenu.modrinth": "https://github.com/numakkiyu/NeoOptiFine",
+        "modmenu.discord": "https://github.com/numakkiyu/NeoOptiFine"
       }
     }
   },
