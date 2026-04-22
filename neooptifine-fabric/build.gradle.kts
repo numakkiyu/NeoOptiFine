@@ -164,6 +164,13 @@ java {
     targetCompatibility = JavaVersion.VERSION_17
 }
 
+loom {
+    mixin {
+        useLegacyMixinAp = true
+        defaultRefmapName.set("neooptifine.refmap.json")
+    }
+}
+
 tasks.withType<JavaCompile>().configureEach {
     options.release.set(17)
 }
@@ -261,8 +268,15 @@ tasks.named<Jar>("jar") {
         .named("main")
         .get()
         .output
+    val dynamicLightsOutput = project(":neooptifine-dynamiclights")
+        .extensions
+        .getByType(SourceSetContainer::class.java)
+        .named("main")
+        .get()
+        .output
 
     from(commonOutput)
+    from(dynamicLightsOutput)
     duplicatesStrategy = DuplicatesStrategy.EXCLUDE
 }
 

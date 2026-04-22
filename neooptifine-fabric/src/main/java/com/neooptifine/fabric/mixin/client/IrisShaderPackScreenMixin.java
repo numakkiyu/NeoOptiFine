@@ -14,12 +14,14 @@ import java.net.URI;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Mutable;
+import org.spongepowered.asm.mixin.Pseudo;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
+@Pseudo
 @Mixin(targets = "net.irisshaders.iris.gui.screen.ShaderPackScreen")
 abstract class IrisShaderPackScreenMixin extends Screen {
     @Unique
@@ -50,12 +52,12 @@ abstract class IrisShaderPackScreenMixin extends Screen {
         this.developmentComponent = null;
     }
 
-    @Inject(method = "init", at = @At("HEAD"))
+    @Inject(method = "method_25426", at = @At("HEAD"))
     private void neooptifine$keepClassicUiVisible(CallbackInfo ci) {
         this.guiHidden = false;
     }
 
-    @Inject(method = "init", at = @At("TAIL"))
+    @Inject(method = "method_25426", at = @At("TAIL"))
     private void neooptifine$addShaderDownloadButton(CallbackInfo ci) {
         if (this.openFolderButton == null) {
             return;

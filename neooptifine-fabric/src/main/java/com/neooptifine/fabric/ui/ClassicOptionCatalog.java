@@ -1496,17 +1496,18 @@ public final class ClassicOptionCatalog {
     }
 
     private static GraphicsStatus nextGraphicsStatus(GraphicsStatus current) {
-        for (int index = 0; index < GRAPHICS_STATUS_VALUES.length; index++) {
-            if (GRAPHICS_STATUS_VALUES[index] == current) {
-                GraphicsStatus next = GRAPHICS_STATUS_VALUES[(index + 1) % GRAPHICS_STATUS_VALUES.length];
-                if (IrisCompat.areShadersEnabled() && next == GraphicsStatus.FABULOUS) {
-                    next = GRAPHICS_STATUS_VALUES[(index + 2) % GRAPHICS_STATUS_VALUES.length];
-                }
-                return next;
-            }
+        if (IrisCompat.areShadersEnabled()) {
+            return switch (current) {
+                case FAST -> GraphicsStatus.FANCY;
+                case FANCY, FABULOUS -> GraphicsStatus.FAST;
+            };
         }
 
-        return IrisCompat.areShadersEnabled() ? GraphicsStatus.FANCY : GRAPHICS_STATUS_VALUES[0];
+        return switch (current) {
+            case FAST -> GraphicsStatus.FANCY;
+            case FANCY -> GraphicsStatus.FABULOUS;
+            case FABULOUS -> GraphicsStatus.FAST;
+        };
     }
 
     private static AttackIndicatorStatus nextAttackIndicator(AttackIndicatorStatus current) {

@@ -10,6 +10,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.util.FormattedCharSequence;
 
 final class ClassicTooltipRenderer {
+    private static final long HOVER_DELAY_MS = 2000L;
     private static final int PADDING = 6;
     private static final int LINE_GAP = 1;
     private static final int BACKGROUND_COLOR = 0xC0000000;
@@ -17,6 +18,9 @@ final class ClassicTooltipRenderer {
     private static Object lastOwner;
     private static HoveredTooltip lastHoveredTooltip;
     private static PanelBounds lastPanelBounds;
+    private static Object hoverOwner;
+    private static AbstractWidget hoverWidget;
+    private static long hoverStartMillis;
 
     private ClassicTooltipRenderer() {
     }
@@ -31,12 +35,22 @@ final class ClassicTooltipRenderer {
         PanelBounds upperArea,
         PanelBounds lowerArea
     ) {
+        long now = System.currentTimeMillis();
         HoveredTooltip hoveredTooltip = hoveredTooltip(owner, children, mouseX, mouseY);
         if (hoveredTooltip == null || hoveredTooltip.lines().isEmpty()) {
-            if (lastOwner == owner && !isWithinLastPanel(mouseX, mouseY)) {
+            if (lastOwner == owner && isWithinLastPanel(mouseX, mouseY) && lastHoveredTooltip != null) {
+                hoveredTooltip = lastHoveredTooltip;
+            } else {
+                clearHoverState(owner);
                 clearLastTooltip(owner);
+                return;
             }
-            return;
+        } else {
+            updateHoverState(owner, hoveredTooltip.widget(), now);
+            if (!hoverDelayElapsed(owner, hoveredTooltip.widget(), now)) {
+                clearLastTooltip(owner);
+                return;
+            }
         }
 
         PanelBounds displayArea = selectDisplayArea(hoveredTooltip.widget(), upperArea, lowerArea);
@@ -127,6 +141,32 @@ final class ClassicTooltipRenderer {
         lastOwner = null;
         lastHoveredTooltip = null;
         lastPanelBounds = null;
+    }
+
+    private static void updateHoverState(Object owner, AbstractWidget widget, long now) {
+        if (hoverOwner == owner && hoverWidget == widget) {
+            return;
+        }
+
+        hoverOwner = owner;
+        hoverWidget = widget;
+        hoverStartMillis = now;
+    }
+
+    private static boolean hoverDelayElapsed(Object owner, AbstractWidget widget, long now) {
+        return hoverOwner == owner
+            && hoverWidget == widget
+            && now - hoverStartMillis >= HOVER_DELAY_MS;
+    }
+
+    private static void clearHoverState(Object owner) {
+        if (hoverOwner != owner) {
+            return;
+        }
+
+        hoverOwner = null;
+        hoverWidget = null;
+        hoverStartMillis = 0L;
     }
 
     static PanelBounds panelBounds(int left, int top, int right, int bottom) {
