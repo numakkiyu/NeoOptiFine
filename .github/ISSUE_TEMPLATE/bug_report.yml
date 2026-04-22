@@ -1,0 +1,62 @@
+name: Bug Report
+description: Report a reproducible defect in NeoOptiFine / 提交可复现问题
+title: "[Bug]: "
+labels:
+  - bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please provide enough detail to reproduce the problem on the current mainline.
+
+        请尽量提供完整信息，便于在当前主线复现问题。
+  - type: input
+    id: mc_version
+    attributes:
+      label: Minecraft 版本 / Minecraft Version
+      placeholder: 例如 / Example: 1.20.4
+    validations:
+      required: true
+  - type: input
+    id: java_version
+    attributes:
+      label: Java 版本 / Java Version
+      placeholder: 例如 / Example: Java 17
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: 运行环境 / Environment
+      placeholder: 例如 / Example: Windows 11 / Fabric / NeoOptiFine Next 0.1.0-dev
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: 问题描述 / What Happened
+      placeholder: 说明实际结果和预期结果 / Describe the actual result and the expected result.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤 / Reproduction Steps
+      placeholder: 按顺序写出稳定复现步骤 / List the exact steps that reliably reproduce the issue.
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: 影响范围 / Affected Area
+      placeholder: 例如 / Example: 视频设置、F3、光影入口、资源兼容、崩溃、性能回退
+  - type: textarea
+    id: logs
+    attributes:
+      label: 日志或崩溃报告 / Logs Or Crash Report
+      placeholder: 粘贴关键日志，或说明你附加了崩溃报告文件 / Paste the relevant log excerpt or note that you attached the crash report.
+  - type: textarea
+    id: extra
+    attributes:
+      label: 额外信息 / Additional Context
+      placeholder: 例如资源包、光影包、截图、视频、是否能稳定复现等 / Add packs, screenshots, video links, and other useful context.

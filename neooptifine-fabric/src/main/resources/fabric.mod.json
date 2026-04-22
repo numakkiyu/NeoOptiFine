@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "id": "${modId}",
+  "version": "${version}",
+  "name": "NeoOptiFine Next",
+  "description": "A unified OptiFine-style facade built on embedded Sodium, Sodium Extra, and Iris.",
+  "authors": [
+    "BHCN STUDIO",
+    "BHCN"
+  ],
+  "contributors": [
+    "Iris upstream: coderbot / IMS212 / Justsnoopy30 / FoundationGames",
+    "Sodium upstream: @jellysquid3 / @IMS212 / @bytzo / @PepperCode1 / @FlashyReese / @altrisi / @Grayray75 / @Madis0 / @Johni0702 / @comp500 / @coderbot16 / @Moulberry / @MCRcortex / @Altirix / @embeddedt / @pajicadvance / @Kroppeb / @douira / @burgerindividual / @TwistedZero / @Leo40Git",
+    "Sodium Extra upstream: FlashyReese / AMereBagatelle / DragonEggBedrockBreaking / EatMyVenom / HarvelsX / Kichura / Madis0"
+  ],
+  "contact": {
+    "homepage": "https://example.com/neooptifine",
+    "issues": "https://example.com/neooptifine/issues",
+    "sources": "https://github.com/example/neooptifine"
+  },
+  "license": "LGPL-3.0-only",
+  "icon": "assets/neooptifine/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "main": [
+      "com.neooptifine.fabric.NeoOptiFineFabricMod"
+    ],
+    "preLaunch": [
+      "com.neooptifine.fabric.NeoOptiFinePreLaunch"
+    ],
+    "client": [
+      "com.neooptifine.fabric.NeoOptiFineFabricClient"
+    ]
+  },
+  "mixins": [
+    "neooptifine.mixins.json",
+    {
+      "config": "neooptifine.client.mixins.json",
+      "environment": "client"
+    }
+  ],
+  "custom": {
+    "modmenu": {
+      "links": {
+        "modmenu.github_releases": "https://example.com/neooptifine/releases",
+        "modmenu.modrinth": "https://example.com/neooptifine/download",
+        "modmenu.discord": "https://example.com/neooptifine/community"
+      }
+    }
+  },
+  "depends": {
+    "fabricloader": ">=${loaderVersion}",
+    "minecraft": "~${minecraftVersion}",
+    "java": ">=17",
+    "fabric-api": "*"
+  }
+}

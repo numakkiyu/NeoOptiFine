@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration status="WARN">
+    <Appenders>
+        <Console name="SysOut" target="SYSTEM_OUT">
+            <Filters>
+                <RegexFilter regex="^Failed to verify authentication$" onMatch="DENY" onMismatch="NEUTRAL"/>
+                <RegexFilter regex="^Failed to fetch user properties$" onMatch="DENY" onMismatch="NEUTRAL"/>
+                <RegexFilter regex="^Couldn't connect to realms$" onMatch="DENY" onMismatch="NEUTRAL"/>
+                <RegexFilter regex="^Failed to fetch Realms feature flags$" onMatch="DENY" onMismatch="NEUTRAL"/>
+            </Filters>
+            <PatternLayout>
+                <LoggerNamePatternSelector defaultPattern="%style{[%d{HH:mm:ss}]}{blue} %highlight{[%t/%level]}{FATAL=red, ERROR=red, WARN=yellow, INFO=green, DEBUG=green, TRACE=blue} %style{(%replace{%logger{1}}{(?i)^(sodium(?:[- ].*)?|iris(?:[- ].*)?|bettergrass(?:ify)?|citresewn|fsb-interop|optigui|polytone|continuity(?:[- ].*)?|indium|nuit(?:[- ].*)?|fabricskyboxes(?:[- ].*)?)$}{NeoOptiFine-$1})}{cyan} %highlight{%msg%n}{FATAL=red, ERROR=red, WARN=normal, INFO=normal, DEBUG=normal, TRACE=normal}" disableAnsi="${sys:fabric.log.disableAnsi:-true}">
+                    <PatternMatch key="net.minecraft.,com.mojang." pattern="%style{[%d{HH:mm:ss}]}{blue} %highlight{[%t/%level]}{FATAL=red, ERROR=red, WARN=yellow, INFO=green, DEBUG=green, TRACE=blue} %style{(Minecraft)}{cyan} %highlight{%msg{nolookups}%n}{FATAL=red, ERROR=red, WARN=normal, INFO=normal, DEBUG=normal, TRACE=normal}"/>
+                </LoggerNamePatternSelector>
+            </PatternLayout>
+        </Console>
+
+        <Queue name="ServerGuiConsole" ignoreExceptions="true">
+            <PatternLayout>
+                <LoggerNamePatternSelector defaultPattern="[%d{HH:mm:ss} %level] (%replace{%logger{1}}{(?i)^(sodium(?:[- ].*)?|iris(?:[- ].*)?|bettergrass(?:ify)?|citresewn|fsb-interop|optigui|polytone|continuity(?:[- ].*)?|indium|nuit(?:[- ].*)?|fabricskyboxes(?:[- ].*)?)$}{NeoOptiFine-$1}) %msg{nolookups}%n">
+                    <PatternMatch key="net.minecraft.,com.mojang." pattern="[%d{HH:mm:ss} %level] %msg{nolookups}%n"/>
+                </LoggerNamePatternSelector>
+            </PatternLayout>
+        </Queue>
+
+        <RollingRandomAccessFile name="LatestFile" fileName="logs/latest.log" filePattern="logs/%d{yyyy-MM-dd}-%i.log.gz">
+            <PatternLayout>
+                <LoggerNamePatternSelector defaultPattern="[%d{HH:mm:ss}] [%t/%level] (%replace{%logger{1}}{(?i)^(sodium(?:[- ].*)?|iris(?:[- ].*)?|bettergrass(?:ify)?|citresewn|fsb-interop|optigui|polytone|continuity(?:[- ].*)?|indium|nuit(?:[- ].*)?|fabricskyboxes(?:[- ].*)?)$}{NeoOptiFine-$1}) %msg{nolookups}%n">
+                    <PatternMatch key="net.minecraft.,com.mojang." pattern="[%d{HH:mm:ss}] [%t/%level] (Minecraft) %msg{nolookups}%n"/>
+                </LoggerNamePatternSelector>
+            </PatternLayout>
+            <Policies>
+                <TimeBasedTriggeringPolicy />
+                <OnStartupTriggeringPolicy />
+            </Policies>
+        </RollingRandomAccessFile>
+
+        <RollingRandomAccessFile name="DebugFile" fileName="logs/debug.log" filePattern="logs/debug-%i.log.gz">
+            <PatternLayout pattern="[%d{HH:mm:ss}] [%t/%level] (%replace{%logger}{(?i)^(sodium(?:[- ].*)?|iris(?:[- ].*)?|bettergrass(?:ify)?|citresewn|fsb-interop|optigui|polytone|continuity(?:[- ].*)?|indium|nuit(?:[- ].*)?|fabricskyboxes(?:[- ].*)?)$}{NeoOptiFine-$1}) %msg{nolookups}%n" />
+            <DefaultRolloverStrategy max="5" fileIndex="min"/>
+            <Policies>
+                <SizeBasedTriggeringPolicy size="200MB"/>
+                <OnStartupTriggeringPolicy />
+            </Policies>
+        </RollingRandomAccessFile>
+    </Appenders>
+</Configuration>

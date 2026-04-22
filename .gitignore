@@ -1,0 +1,40 @@
+# Gradle and build outputs
+.gradle/
+**/build/
+**/out/
+**/bin/
+
+# IDE files
+.idea/
+.vscode/
+*.iml
+*.ipr
+*.iws
+
+# Local runtime data
+**/run/
+**/logs/
+**/crash-reports/
+*.log
+*.tmp
+*.hprof
+
+# Temporary research and probe artifacts
+tmp_*/
+tmp_*.java
+tmp_*.txt
+_vendor/
+entity_model_features.mixins.json
+entity_texture_features.mixins.json
+
+# Codex / AI / local-only workspace material
+.agents/
+.codex/
+.local/
+AGENTS.md
+codex-docs/
+optifine-master/
+
+# OS noise
+Thumbs.db
+Desktop.ini

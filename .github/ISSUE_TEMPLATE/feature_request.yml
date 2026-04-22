@@ -1,0 +1,34 @@
+name: Feature Request
+description: Suggest a player-facing feature or restoration target / 提交功能或还原需求
+title: "[Feature]: "
+labels:
+  - enhancement
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please describe the player-facing result you want, not an internal implementation shortcut.
+
+        请优先描述玩家实际想获得的效果，而不是内部实现捷径。
+  - type: textarea
+    id: goal
+    attributes:
+      label: 目标效果 / Goal
+      placeholder: 说明你希望玩家最终看到或使用到的结果 / Describe the final player-facing result you want.
+    validations:
+      required: true
+  - type: textarea
+    id: reference
+    attributes:
+      label: 参考资料 / Reference Material
+      placeholder: 可附上截图、文档、上游行为、论坛讨论或视频链接 / Link screenshots, docs, upstream behavior, forum posts, or videos.
+  - type: textarea
+    id: value
+    attributes:
+      label: 使用价值 / Why It Matters
+      placeholder: 说明这个功能对玩家、兼容性、经典体验还原或维护成本的意义 / Explain why this matters for players, compatibility, restoration quality, or maintenance.
+  - type: textarea
+    id: notes
+    attributes:
+      label: 补充信息 / Additional Context
+      placeholder: 写明版本范围、兼容性顾虑、已知限制或实现边界 / Add version scope, compatibility concerns, known limits, or implementation boundaries.
